@@ -20,6 +20,8 @@ struct Settings
     bool roundCornersEnabled = true;
     bool blockInGameMode = true;
     bool frameAccentColor = true;
+    bool deactivateOnFocusLoss = false;
+    bool reactivateOnReturningFocus = false;
     int frameThickness = 15;
     int frameOpacity = 100;
     COLORREF frameColor = RGB(0, 173, 239);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <map>
+#include <set>
 
 #include <Settings.h>
 #include <SettingsObserver.h>
@@ -48,6 +49,7 @@ private:
     HWND m_window{ nullptr };
     HINSTANCE m_hinstance;
     std::map<HWND, std::unique_ptr<WindowBorder>> m_topmostWindows{};
+    std::set<HWND> m_temporarilyUnpinnedWindows{};
     HANDLE m_hPinEvent;
     HANDLE m_hTerminateEvent;
     DWORD m_mainThreadId;
@@ -55,6 +57,7 @@ private:
     const bool m_useCentralizedLLKH;
     bool m_running = true;
     std::unique_ptr<notifications::NotificationUtil> m_notificationUtil;
+    HWND m_lastFocusedWindow = nullptr;
 
     LRESULT WndProc(HWND, UINT, WPARAM, LPARAM) noexcept;
     void HandleWinHookEvent(WinHookEvent* data) noexcept;

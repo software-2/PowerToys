@@ -22,6 +22,8 @@ namespace NonLocalizable
     const static wchar_t* ExcludedAppsID = L"excluded-apps";
     const static wchar_t* FrameAccentColor = L"frame-accent-color";
     const static wchar_t* RoundCornersEnabledID = L"round-corners-enabled";
+    const static wchar_t* DeactivateOnFocusLossID = L"deactivate-on-focus-loss";
+    const static wchar_t* ReactivateOnReturningFocusID = L"reactivate-on-returning-focus";
 }
 
 // TODO: move to common utils
@@ -206,6 +208,26 @@ void AlwaysOnTopSettings::LoadSettings()
             {
                 m_settings.frameAccentColor = val;
                 NotifyObservers(SettingId::FrameAccentColor);
+            }
+        }
+
+        if (const auto jsonVal = values.get_bool_value(NonLocalizable::DeactivateOnFocusLossID))
+        {
+            auto val = *jsonVal;
+            if (m_settings.deactivateOnFocusLoss != val)
+            {
+                m_settings.deactivateOnFocusLoss = val;
+                NotifyObservers(SettingId::DeactivateOnFocusLoss);
+            }
+        }
+
+        if (const auto jsonVal = values.get_bool_value(NonLocalizable::ReactivateOnReturningFocusID))
+        {
+            auto val = *jsonVal;
+            if (m_settings.reactivateOnReturningFocus != val)
+            {
+                m_settings.reactivateOnReturningFocus = val;
+                NotifyObservers(SettingId::ReactivateOnReturningFocus);
             }
         }
     }

@@ -19,6 +19,8 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         public const bool DefaultSoundEnabled = true;
         public const bool DefaultDoNotActivateOnGameMode = true;
         public const bool DefaultRoundCornersEnabled = true;
+        public const bool DefaultDeactivateOnFocusLoss = false;
+        public const bool DefaultReactivateOnReturningFocus = false;
 
         public AlwaysOnTopProperties()
         {
@@ -31,6 +33,8 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             SoundEnabled = new BoolProperty(DefaultSoundEnabled);
             DoNotActivateOnGameMode = new BoolProperty(DefaultDoNotActivateOnGameMode);
             RoundCornersEnabled = new BoolProperty(DefaultRoundCornersEnabled);
+            DeactivateOnFocusLoss = new BoolProperty(DefaultDeactivateOnFocusLoss);
+            ReactivateOnReturningFocus = new BoolProperty(DefaultReactivateOnReturningFocus);
             ExcludedApps = new StringProperty();
         }
 
@@ -63,6 +67,12 @@ namespace Microsoft.PowerToys.Settings.UI.Library
 
         [JsonPropertyName("round-corners-enabled")]
         public BoolProperty RoundCornersEnabled { get; set; }
+
+        [JsonPropertyName("deactivate-on-focus-loss")]
+        public BoolProperty DeactivateOnFocusLoss { get; set; }
+
+        [JsonPropertyName("reactivate-on-returning-focus")]
+        public BoolProperty ReactivateOnReturningFocus { get; set; }
 
         public string ToJsonString()
         {

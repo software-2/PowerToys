@@ -95,6 +95,21 @@
                     <tkcontrols:SettingsCard x:Uid="AlwaysOnTop_Sound" HeaderIcon="{ui:FontIcon Glyph=&#xE7F3;}">
                         <ToggleSwitch IsOn="{x:Bind ViewModel.SoundEnabled, Mode=TwoWay}" />
                     </tkcontrols:SettingsCard>
+
+                    <tkcontrols:SettingsExpander
+                        Name="AlwaysOnTopDeactivateOnFocusLoss"
+                        x:Uid="AlwaysOnTop_DeactivateOnFocusLoss"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FB;}"
+                        IsExpanded="False">
+                        <ToggleSwitch IsOn="{x:Bind ViewModel.DeactivateOnFocusLoss, Mode=TwoWay}" />
+                        <tkcontrols:SettingsExpander.Items>
+                            <tkcontrols:SettingsCard ContentAlignment="Left">
+                                <CheckBox x:Uid="AlwaysOnTop_ReactivateOnReturningFocus"
+                                          IsChecked="{x:Bind ViewModel.ReactivateOnReturningFocus, Mode=TwoWay}"
+                                          IsEnabled="{x:Bind ViewModel.DeactivateOnFocusLoss, Mode=OneWay}" />
+                            </tkcontrols:SettingsCard>
+                        </tkcontrols:SettingsExpander.Items>
+                    </tkcontrols:SettingsExpander>
                 </controls:SettingsGroup>
 
                 <controls:SettingsGroup x:Uid="ExcludedApps" IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">

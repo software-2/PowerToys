@@ -32,7 +32,7 @@ bool isExcluded(HWND window)
 }
 
 AlwaysOnTop::AlwaysOnTop(bool useLLKH, DWORD mainThreadId) :
-    SettingsObserver({SettingId::FrameEnabled, SettingId::Hotkey, SettingId::ExcludeApps}),
+    SettingsObserver({SettingId::FrameEnabled, SettingId::Hotkey, SettingId::ExcludeApps, SettingId::DeactivateOnFocusLoss, SettingId::ReactivateOnReturningFocus}),
     m_hinstance(reinterpret_cast<HINSTANCE>(&__ImageBase)),
     m_useCentralizedLLKH(useLLKH),
     m_mainThreadId(mainThreadId),
@@ -144,6 +144,22 @@ void AlwaysOnTop::SettingsUpdate(SettingId id)
         }
     }
     break;
+    case SettingId::DeactivateOnFocusLoss:
+    {
+        if (!AlwaysOnTopSettings::settings().deactivateOnFocusLoss)
+        {
+            m_lastFocusedWindow = nullptr;
+        }
+    }
+    break;
+    case SettingId::ReactivateOnReturningFocus:
+    {
+        if (!AlwaysOnTopSettings::settings().reactivateOnReturningFocus)
+        {
+            m_temporarilyUnpinnedWindows.clear();
+        }
+    }
+    break;
     default:
         break;
     }
@@ -191,6 +207,9 @@ void AlwaysOnTop::ProcessCommand(HWND window)
                 m_topmostWindows.erase(iter);
             }
 
+            // Clear from temporary tracking on manual unpin
+            m_temporarilyUnpinnedWindows.erase(window);
+
             Trace::AlwaysOnTop::UnpinWindow();
         }
     }
@@ -200,6 +219,10 @@ void AlwaysOnTop::ProcessCommand(HWND window)
         {
             soundType = Sound::Type::On;
             AssignBorder(window);
+
+            // Clear from temporary tracking on manual pin
+            m_temporarilyUnpinnedWindows.erase(window);
+
             Trace::AlwaysOnTop::PinWindow();
         }
     }
@@ -373,6 +396,7 @@ void AlwaysOnTop::UnpinAll()
     }
 
     m_topmostWindows.clear();
+    m_temporarilyUnpinnedWindows.clear();
 }
 
 void AlwaysOnTop::CleanUp()
@@ -508,6 +532,42 @@ void AlwaysOnTop::HandleWinHookEvent(WinHookEvent* data) noexcept
     break;
     case EVENT_SYSTEM_FOREGROUND:
     {
+        // Check if the newly focused window should be reactivated
+        if (AlwaysOnTopSettings::settings().reactivateOnReturningFocus)
+        {
+            if (m_temporarilyUnpinnedWindows.find(data->hwnd) != m_temporarilyUnpinnedWindows.end())
+            {
+                // Re-pin window that was temporarily unpinned
+                if (PinTopmostWindow(data->hwnd))
+                {
+                    AssignBorder(data->hwnd);
+                    m_temporarilyUnpinnedWindows.erase(data->hwnd);
+                    Trace::AlwaysOnTop::PinWindow();
+                }
+            }
+        }
+
+        // Handle deactivate on focus loss for the previously focused window
+        if (AlwaysOnTopSettings::settings().deactivateOnFocusLoss)
+        {
+            if (m_lastFocusedWindow && IsTracked(m_lastFocusedWindow))
+            {
+                // Remember if we should reactivate later
+                if (AlwaysOnTopSettings::settings().reactivateOnReturningFocus)
+                {
+                    m_temporarilyUnpinnedWindows.insert(m_lastFocusedWindow);
+                }
+
+                // Unpin the previously focused window
+                UnpinTopmostWindow(m_lastFocusedWindow);
+                m_topmostWindows.erase(m_lastFocusedWindow);
+                Trace::AlwaysOnTop::UnpinWindow();
+            }
+        }
+
+        // Update last focused window
+        m_lastFocusedWindow = data->hwnd;
+
         if (!is_process_elevated() && IsProcessOfWindowElevated(data->hwnd))
         {
             m_notificationUtil->WarnIfElevationIsRequired(GET_RESOURCE_STRING(IDS_ALWAYSONTOP),

@@ -57,6 +57,8 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             _soundEnabled = Settings.Properties.SoundEnabled.Value;
             _doNotActivateOnGameMode = Settings.Properties.DoNotActivateOnGameMode.Value;
             _roundCornersEnabled = Settings.Properties.RoundCornersEnabled.Value;
+            _deactivateOnFocusLoss = Settings.Properties.DeactivateOnFocusLoss.Value;
+            _reactivateOnReturningFocus = Settings.Properties.ReactivateOnReturningFocus.Value;
             _excludedApps = Settings.Properties.ExcludedApps.Value;
             _windows11 = OSVersionHelper.IsWindows11();
 
@@ -264,6 +266,36 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public bool DeactivateOnFocusLoss
+        {
+            get => _deactivateOnFocusLoss;
+
+            set
+            {
+                if (value != _deactivateOnFocusLoss)
+                {
+                    _deactivateOnFocusLoss = value;
+                    Settings.Properties.DeactivateOnFocusLoss.Value = value;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
+        public bool ReactivateOnReturningFocus
+        {
+            get => _reactivateOnReturningFocus;
+
+            set
+            {
+                if (value != _reactivateOnReturningFocus)
+                {
+                    _reactivateOnReturningFocus = value;
+                    Settings.Properties.ReactivateOnReturningFocus.Value = value;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
         public bool FrameAccentColor
         {
             get => _frameAccentColor;
@@ -313,6 +345,8 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
         private bool _soundEnabled;
         private bool _doNotActivateOnGameMode;
         private bool _roundCornersEnabled;
+        private bool _deactivateOnFocusLoss;
+        private bool _reactivateOnReturningFocus;
         private string _excludedApps;
         private bool _windows11;
     }

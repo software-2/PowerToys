@@ -3210,6 +3210,15 @@ Right-click to remove the key combination, thereby deactivating the shortcut.</v
   <data name="AlwaysOnTop_RoundCorners.Content" xml:space="preserve">
     <value>Enable rounded corners</value>
   </data>
+  <data name="AlwaysOnTop_DeactivateOnFocusLoss.Header" xml:space="preserve">
+    <value>Deactivate on focus loss</value>
+  </data>
+  <data name="AlwaysOnTop_DeactivateOnFocusLoss.Description" xml:space="preserve">
+    <value>Automatically unpin windows when they lose focus</value>
+  </data>
+  <data name="AlwaysOnTop_ReactivateOnReturningFocus.Content" xml:space="preserve">
+    <value>Reactivate on returning focus</value>
+  </data>
   <data name="LearnMore_QuickAccent.Text" xml:space="preserve">
     <value>Learn more about Quick Accent</value>
     <comment>Quick Accent is a product name, do not loc</comment>
